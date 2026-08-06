@@ -1,1 +1,11 @@
-MTUzNDcwMjU5NDQzMjE3NjE50A.GunKqd.Ucg3jgkO4D5bN7Maj023hVnruw7F7ICBfqYvBs
+const { Client, GatewayIntentBits } = require("discord.js");
+
+const client = new Client({
+  intents: [GatewayIntentBits.Guilds]
+});
+
+client.once("ready", () => {
+  console.log(`Bot online como ${client.user.tag}`);
+});
+
+client.login(process.env.TOKEN);
